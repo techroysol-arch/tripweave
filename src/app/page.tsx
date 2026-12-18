@@ -1,3 +1,4 @@
+import "./benefits.css";
 import Image from "next/image";
 import Link from "next/link";
 import { Nav } from "@/components/nav";
@@ -29,7 +30,7 @@ function CenterHeading({ eyebrow, title, sub }: { eyebrow: string; title: string
 
 const PROOF = [
   ["auto_fix_high", "Personalized", "AI Plans"],
-  ["timer", "Budget-Aware", "Recommendations"],
+  ["account_balance_wallet", "Budget-Aware", "Recommendations"],
   ["verified", "Visa", "Guidance"],
   ["checklist", "Smart", "Itineraries"],
   ["public", "Built for Travelers", "Worldwide"],
@@ -149,22 +150,30 @@ export default async function Home() {
         </section>
 
         {/* =========================== PROOF STRIP ========================== */}
-        <Shell className="grid grid-cols-2 gap-x-4 gap-y-8 pb-24 pt-6 sm:grid-cols-3 sm:pb-32 lg:grid-cols-5" data-reveal-stagger>
-          {PROOF.map(([icon, a, b]) => (
-            <div key={a} className="group flex items-center justify-start gap-2.5 text-[0.76rem] font-extrabold leading-tight text-navy sm:justify-center">
-              <Icon name={icon} className="icon-pop shrink-0 text-2xl text-blue-dark" />
-              <span>
-                {a}
-                <br />
-                {b}
-              </span>
-            </div>
-          ))}
-        </Shell>
+        <section aria-label="Tripweave benefits" className="benefit-band">
+          <Shell>
+            <ul className="benefit-route" data-reveal>
+              {PROOF.map(([icon, title, detail], index) => (
+                <li key={title} style={{ "--stop": index } as React.CSSProperties}>
+                  <span className="benefit-icon">
+                    <Icon name={icon} className="text-[calc(var(--icon-size)*0.42)]" />
+                  </span>
+                  <span>
+                    <strong className="block font-semibold text-ink">{title}</strong>
+                    {detail}
+                  </span>
+                </li>
+              ))}
+              <li className="flight-track" aria-hidden="true">
+                <Icon name="flight" filled className="route-plane" />
+              </li>
+            </ul>
+          </Shell>
+          <Wave position="top" fill="#fff8e8" />
+        </section>
 
         {/* ============================= AI AT WORK ========================= */}
         <section className="relative">
-          <Wave position="top" fill="#fff8e8" />
           <div className="bg-[#fff8e8] py-16 sm:py-24">
           <Shell className="grid min-h-[210px] items-center gap-8 lg:grid-cols-[0.9fr_0.82fr_40px_1.52fr]">
             <div data-reveal>
