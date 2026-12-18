@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { Brand } from "@/components/nav";
+
+const COLUMNS: Array<{ title: string; links: Array<{ label: string; href: string }> }> = [
+  {
+    title: "Product",
+    links: [
+      { label: "Plan a trip", href: "/plan" },
+      { label: "Features", href: "/#features" },
+      { label: "How it works", href: "/#how" },
+      { label: "Destinations", href: "/#destinations" },
+    ],
+  },
+  {
+    title: "Inside a plan",
+    links: [
+      { label: "Budget tracker", href: "/#budget" },
+      { label: "Day-by-day itinerary", href: "/#itinerary" },
+      { label: "FAQs", href: "/#faqs" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "Meet the team", href: "/team" },
+      { label: "My trips", href: "/trips" },
+      { label: "Log in", href: "/login" },
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="bg-[#081328] py-10 text-[#c8d5ec]">
+      <div className="mx-auto w-[min(100%-64px,1280px)]">
+        <div className="grid gap-9 md:grid-cols-[1.4fr_repeat(3,0.7fr)]">
+          <div>
+            <Brand variant="mark" className="text-white" />
+            <p className="mt-3.5 max-w-[330px] text-[0.9rem] text-[#9fb0ca]">
+              Thoughtful trip planning for people who want fewer tabs and more time to
+              look forward to the journey.
+            </p>
+            <address className="mt-5 max-w-[330px] not-italic text-[0.82rem] leading-relaxed text-[#a9b7ce]">
+              <span className="block font-bold text-white">Operational address</span>
+              13 Jayeola Street, Adeoyo, Ibadan (200211)
+              <span className="mt-3 block font-bold text-white">Business registration</span>
+              RC - 9839461
+            </address>
+          </div>
+
+          {COLUMNS.map((col) => (
+            <nav key={col.title} className="grid content-start gap-2.5" aria-label={col.title}>
+              <h3 className="mb-1 text-[0.86rem] font-bold text-white">{col.title}</h3>
+              {col.links.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-[0.86rem] text-[#a9b7ce] transition-colors hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-[#8294b1] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <p>© {new Date().getFullYear()} Tripweave. All rights reserved.</p>
+            <Link href="/privacy" className="transition-colors hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-white">
+              Terms
+            </Link>
+          </div>
+          <p className="max-w-md leading-relaxed">
+            AI-generated estimates are always labeled. Verify prices, availability and
+            visa rules with official sources before booking.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
